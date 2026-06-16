@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis History</title>
+</head>
+<body>
+
+<h1>Resume Analysis History</h1>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Score</th>
+    <th>Rating</th>
+    <th>Matched Skills</th>
+    <th>Missing Skills</th>
+</tr>
+
+{% for record in records %}
+
+<tr>
+    <td>{{ record.id }}</td>
+    <td>{{ record.score }}</td>
+    <td>{{ record.rating }}</td>
+    <td>{{ record.matched_skills }}</td>
+    <td>{{ record.missing_skills }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

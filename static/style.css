@@ -1,0 +1,40 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+.container{
+    background: white;
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align: center;
+}
+
+h2{
+    color: green;
+}
+
+input[type="text"]{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button{
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+pre{
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}

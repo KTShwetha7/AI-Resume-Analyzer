@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Result</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 25px;
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #e8f5e9;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .status {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .resume-text {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            margin: 5px;
+            font-size: 15px;
+        }
+
+        .btn-home {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-report {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-history {
+            background-color: #6f42c1;
+            color: white;
+        }
+
+        .btn-dashboard {
+            background-color: #fd7e14;
+            color: white;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <div class="score-box">
+
+        <div class="score">
+            Resume Score: {{ percentage }}%
+        </div>
+
+        <div class="status">
+            Status: {{ rating }}
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Matched Skills</h2>
+
+        <ul>
+
+            {% for skill in matched %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Missing Skills</h2>
+
+        <ul>
+
+            {% for skill in missing %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Suggested Skills To Learn</h2>
+
+        <ul>
+
+            {% for skill in suggested_skills %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Extracted Resume Text</h2>
+
+        <div class="resume-text">
+            {{ resume_text }}
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/">
+            <button class="btn btn-home">
+                Analyze Another Resume
+            </button>
+        </a>
+
+        <a href="/download-report">
+            <button class="btn btn-report">
+                Download PDF Report
+            </button>
+        </a>
+
+        <a href="/history">
+            <button class="btn btn-history">
+                View History
+            </button>
+        </a>
+
+        <a href="/dashboard">
+            <button class="btn btn-dashboard">
+                Dashboard
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

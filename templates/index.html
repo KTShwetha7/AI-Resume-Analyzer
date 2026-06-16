@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <form action="/analyze"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <p>Upload Resume (PDF or DOCX)</p>
+
+        <input
+            type="file"
+            name="resume"
+            accept=".pdf,.docx"
+            required
+        >
+
+        <br><br>
+
+        <p>Select Job Role</p>
+
+        <select name="job_role" required>
+
+            <option value="">
+                Choose Role
+            </option>
+
+            <option value="python">
+                Python Developer
+            </option>
+
+            <option value="web">
+                Web Developer
+            </option>
+
+            <option value="data">
+                Data Analyst
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
